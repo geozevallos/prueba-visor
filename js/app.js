@@ -71,15 +71,44 @@
         }),
       });
     } else if (layerConfig.type === "arcgis") {
+      const arcgisSource = new ol.source.ImageArcGISRest({
+        url: layerConfig.url,
+        params: {
+          LAYERS: "show:" + layerConfig.sublayer,
+        },
+      });
+
+      // OpenLayers arma los parámetros de /export siempre en mayúsculas
+      // (BBOX, SIZE, BBOXSR, IMAGESR, DPI, FORMAT, F...). La mayoría de
+      // servidores ArcGIS Server los aceptan sin distinguir mayúsculas de
+      // minúsculas, pero algunos (ej. ide.igp.gob.pe) son estrictos y
+      // devuelven "bbox must be specified" aunque el parámetro esté
+      // presente, solo que con otro casing. Para evitarlo, se reescribe
+      // la URL bajando a minúsculas los nombres de parámetro (no los
+      // valores) justo antes de pedir la imagen.
+      arcgisSource.setImageLoadFunction(function (image, src) {
+        const [base, query] = src.split("?");
+        if (!query) {
+          image.getImage().src = src;
+          return;
+        }
+        const lowered = query
+          .split("&")
+          .map(function (pair) {
+            const eqIndex = pair.indexOf("=");
+            if (eqIndex === -1) return pair.toLowerCase();
+            const key = pair.slice(0, eqIndex);
+            const value = pair.slice(eqIndex + 1);
+            return key.toLowerCase() + "=" + value;
+          })
+          .join("&");
+        image.getImage().src = base + "?" + lowered;
+      });
+
       olLayer = new ol.layer.Image({
         visible: visible,
         opacity: opacity,
-        source: new ol.source.ImageArcGISRest({
-          url: layerConfig.url,
-          params: {
-            LAYERS: "show:" + layerConfig.sublayer,
-          },
-        }),
+        source: arcgisSource,
       });
     } else {
       console.warn(
