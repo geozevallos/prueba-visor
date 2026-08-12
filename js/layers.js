@@ -286,6 +286,58 @@ const LAYER_GROUPS = [
       },
     ],
   },
+    {
+    title: "MTC",
+    layers: [
+      {
+        id: "mtc_red_vial_nacional",
+        title: "Red vial nacional",
+        type: "wms",
+        url: "https://espacialg.geoperu.gob.pe/geoserver/subsistemas/20260731165154___red_vial_nacional_dic25/wms",
+        layerName: "20260731165154___red_vial_nacional_dic25",
+        verified: true,
+      },
+      {
+        id: "mtc_red_vial_departamental",
+        title: "Red vial departamental",
+        type: "wms",
+        url: "https://espacialg.geoperu.gob.pe/geoserver/subsistemas/20260804155338___red_vial_departamental_dic25/wms",
+        layerName: "20260804155338___red_vial_departamental_dic25",
+        verified: true,
+      },
+      {
+        id: "mtc_red_vial_vecinal",
+        title: "Red vial vecinal",
+        type: "wms",
+        url: "https://espacialg.geoperu.gob.pe/geoserver/geoperu/Red_vial_vec_jun25/wms",
+        layerName: "Red_vial_vec_jun25",
+        verified: true,
+      },
+    ],
+  },
+    {
+    // Nombres tomados del REST JSON de cada subcapa (?f=json), no del nombre del servicio.
+    // Se conserva el número de subcapa (ID) del MapServer entre paréntesis para trazabilidad.
+    title: "CISMID / MVCS",
+    layers: [
+      {
+        id: "mapa_riesgo_sismico",
+        title: "Mapa de riesgo sísmico interpolado",
+        type: "arcgis",
+        url: "https://portalgis.vivienda.gob.pe/servergis/rest/services/PNC/Microzonificaci%C3%B3n_S%C3%ADsmica/MapServer/",
+        sublayer: 2,
+        verified: true,
+      },
+      {
+        id: "microzonificacion_sismica",
+        title: "Microzonificación sísmica",
+        type: "arcgis",
+        url: "https://portalgis.vivienda.gob.pe/servergis/rest/services/PNC/Microzonificaci%C3%B3n_S%C3%ADsmica/MapServer/",
+        sublayer: 1,
+        verified: true,
+      },
+    ],
+  },
 ];
 
 // Valores por defecto aplicados a toda capa que no los especifique explícitamente.
